@@ -1,0 +1,1745 @@
+<html lang="en" data-lang="en" data-tab="home"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanessa Cai — Author</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Light-blue / twilight palette */
+    --ink: #1a2c4e;
+    --ink-2: #34466a;
+    --cream: #eef4fb;
+    --cream-2: #dde8f3;
+    --paper: #f6faff;
+    --apricot: #6ea6d6;     /* primary accent — sky blue */
+    --rose: #9bbde0;        /* powder blue */
+    --sage: #a8cbd4;        /* blue-mint */
+    --gold: #b9d2ea;        /* silvery blue */
+    --warm: #e3a86b;        /* small warm spark used in colorful-path word */
+    --line: rgba(26, 44, 78, 0.12);
+    --line-soft: rgba(26, 44, 78, 0.08);
+    --serif: "Newsreader", "Noto Serif SC", "Songti SC", serif;
+    --sans: "Geist", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: "Geist Mono", ui-monospace, monospace;
+  }
+  html[data-lang="zh"] {
+    --serif: "Noto Serif SC", "Newsreader", "Songti SC", serif;
+    --sans: "Noto Sans SC", "Geist", sans-serif;
+  }
+  *,*::before,*::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  ::selection { background: var(--ink); color: var(--cream); }
+  html[data-lang="en"] .zh { display: none !important; }
+  html[data-lang="zh"] .en { display: none !important; }
+
+  /* primitives */
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+  @media (max-width: 720px) { .wrap { padding: 0 24px; } }
+  .eyebrow {
+    font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.18em; color: var(--ink); opacity: 0.6;
+  }
+  h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; margin: 0; line-height: 1.05; }
+  h1 { font-size: clamp(48px, 7.5vw, 108px); font-weight: 400; }
+  h2 { font-size: clamp(32px, 4vw, 56px); font-weight: 400; }
+  h3 { font-size: clamp(22px, 2vw, 30px); font-weight: 500; line-height: 1.2; }
+  p { margin: 0 0 1em; }
+  em { font-style: italic; }
+
+  /* ---------- Top nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(246, 250, 255, 0.92);
+    backdrop-filter: saturate(140%) blur(12px);
+    -webkit-backdrop-filter: saturate(140%) blur(12px);
+    border-bottom: 1px solid rgba(26, 44, 78, 0.1);
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand {
+    font-family: var(--serif); font-size: 38px; font-style: italic; font-weight: 700;
+    letter-spacing: 0.06em;
+    background: linear-gradient(120deg, #5a9fd4 0%, #1e6db5 52%, #c47a15 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-decoration: none; display: flex; align-items: center;
+    cursor: pointer; border: 0; padding: 0;
+  }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-tab {
+    font-size: 20px; color: var(--ink); text-decoration: none;
+    font-weight: 500; opacity: 0.6;
+    padding: 8px 18px; border-radius: 999px;
+    background: transparent; border: 0; cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { opacity: 1; }
+  .nav-tab.is-on { background: rgba(26,44,78,0.08); color: var(--ink); opacity: 1; border: 1px solid rgba(26,44,78,0.15); }
+  .lang-toggle {
+    margin-left: 16px;
+    display: inline-flex; align-items: center;
+    border: 1px solid rgba(26,44,78,0.15); border-radius: 999px; padding: 3px;
+    background: rgba(26,44,78,0.04);
+  }
+  .lang-toggle button {
+    border: 0; background: transparent;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    color: var(--ink); opacity: 0.55; transition: all 0.2s;
+  }
+  .lang-toggle button.is-on { background: var(--ink); color: var(--cream); opacity: 1; }
+  @media (max-width: 720px) {
+    .nav-tab { padding: 6px 10px; font-size: 14px; }
+  }
+
+  /* ---------- Tab pages ---------- */
+  .page { display: none; animation: pageIn 0.5s ease; }
+  .page.is-on { display: block; }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- HOME / dream hero ---------- */
+  .home {
+    position: relative;
+    min-height: calc(100vh - 64px);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    /* ORIGINAL light-blue background (restore if needed):
+    background:
+      radial-gradient(60% 50% at 30% 35%, rgba(155, 189, 224, 0.45), transparent 70%),
+      radial-gradient(50% 50% at 80% 70%, rgba(110, 166, 214, 0.35), transparent 70%),
+      linear-gradient(180deg, #d6e6f6 0%, #eef4fb 100%);
+    */
+    background:
+      radial-gradient(80% 60% at 50% 100%, rgba(110, 166, 214, 0.28), transparent 60%),
+      var(--ink);
+    color: var(--cream);
+  }
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .stars i {
+    position: absolute; width: 2px; height: 2px; background: white; border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255,255,255,0.9);
+    opacity: 0; animation: twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5); }
+    50% { opacity: 0.85; transform: scale(1); }
+  }
+  .floaty {
+    position: absolute; pointer-events: none;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--apricot); opacity: 0.55;
+    animation: drift 18s ease-in-out infinite;
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(30px, -40px); }
+    50% { transform: translate(-20px, -70px); }
+    75% { transform: translate(20px, -30px); }
+  }
+
+  .home-inner {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 80px 24px;
+    max-width: 1100px;
+  }
+  .home-line {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(34px, 5.4vw, 80px);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+  }
+  html[data-lang="zh"] .home-line { font-weight: 300; letter-spacing: 0.02em; }
+  .word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(6px);
+    animation: dreamIn 1s cubic-bezier(.2,.7,.2,1) forwards;
+    margin: 0 0.06em;
+    padding: 0 0.12em;
+  }
+  @keyframes dreamIn {
+    0% { opacity: 0; transform: translateY(14px); filter: blur(8px); }
+    60% { opacity: 1; filter: blur(0); }
+    100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+  }
+  .word.dim { color: var(--cream); opacity: 0; }
+  .word.dim { animation-name: dreamInDim; }
+  @keyframes dreamInDim {
+    0% { opacity: 0; transform: translateY(14px); filter: blur(8px); }
+    100% { opacity: 0.55; transform: translateY(0); filter: blur(0); }
+  }
+  .word.bright {
+    background: linear-gradient(90deg, #6ea6d6, #9bbde0, #b9d2ea, #e3a86b, #e9b8c5, #6ea6d6);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: dreamIn 1s cubic-bezier(.2,.7,.2,1) forwards, shimmer 6s ease-in-out infinite;
+    font-style: italic;
+    font-weight: 500;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+  }
+  @keyframes shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .home-cta .btn { min-width: 170px; justify-content: center; font-size: 18px; }
+  .home-cta {
+    margin-top: 56px;
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    opacity: 0; animation: dreamIn 1s ease forwards;
+    animation-delay: 3.2s;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 26px;
+    background: var(--apricot); color: var(--ink);
+    border: 1px solid var(--apricot); border-radius: 999px;
+    font-family: var(--sans); font-weight: 500; font-size: 14px;
+    text-decoration: none; cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn:hover { transform: translateY(-1px); background: #80b5dd; }
+  .btn-ghost { background: transparent; color: var(--cream); border: 1px solid rgba(238,244,251,0.35); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+  .btn-outline { background: transparent; color: var(--apricot); border-color: var(--apricot); }
+  .btn-outline:hover { background: var(--apricot); color: var(--ink); }
+  .btn .arrow { transition: transform 0.2s; }
+  .btn:hover .arrow { transform: translateX(3px); }
+  .home-meta {
+    margin-top: 80px;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    font-family: var(--mono); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase;
+    opacity: 0; animation: dreamIn 1s ease forwards 3.6s;
+    color: rgba(238, 244, 251, 0.95);
+    text-shadow: 0 0 20px rgba(110, 166, 214, 0.6);
+  }
+  .home-meta::before, .home-meta::after {
+    content: ""; height: 1px; width: 40px; background: rgba(238, 244, 251, 0.25);
+  }
+
+  /* crescent moon */
+  .moon-deco {
+    position: absolute; top: 11%; right: 9%;
+    width: 138px; height: 138px; border-radius: 50%;
+    background:
+      radial-gradient(circle at 30% 34%, #e8f4ff 0%, #a8ceed 30%, #4d8ec4 62%, #1a3d6a 88%, #0d1b2e 100%);
+    -webkit-mask-image: radial-gradient(circle at 76% 50%, transparent 54%, #000 54.6%);
+            mask-image: radial-gradient(circle at 76% 50%, transparent 54%, #000 54.6%);
+    filter:
+      drop-shadow(0 0 14px rgba(130, 190, 240, 1))
+      drop-shadow(0 0 40px rgba(90, 155, 220, 0.75))
+      drop-shadow(0 0 90px rgba(60, 120, 200, 0.45))
+      drop-shadow(0 0 160px rgba(40, 90, 170, 0.25));
+    opacity: 0; animation: moonIn 2s ease forwards 0.4s;
+  }
+  @keyframes moonIn {
+    0%   { opacity: 0; transform: rotate(-45deg) translateY(14px); filter: blur(8px); }
+    60%  { opacity: 1; filter: blur(0); }
+    100% { opacity: 1; transform: rotate(-45deg) translateY(0);    filter: blur(0); }
+  }
+  @media (max-width: 720px) {
+    .moon-deco { width: 88px; height: 88px; top: 9%; right: 7%; }
+  }
+
+  @keyframes twinkleStrong {
+    0%, 100% { opacity: 0.05; transform: scale(0.4); }
+    45%      { opacity: 1;    transform: scale(1.25); }
+    55%      { opacity: 1;    transform: scale(1.25); }
+  }
+  .stars i {
+    box-shadow:
+      0 0 4px rgba(255,255,255,0.95),
+      0 0 10px rgba(225, 235, 250, 0.65),
+      0 0 18px rgba(185, 210, 234, 0.35);
+    animation: twinkleStrong 4s ease-in-out infinite;
+  }
+  .stars i.spark {
+    background: #ffffff;
+    box-shadow:
+      0 0 6px rgba(255,255,255,1),
+      0 0 16px rgba(255,255,255,0.85),
+      0 0 28px rgba(255, 246, 200, 0.55),
+      0 0 44px rgba(255, 220, 160, 0.3);
+  }
+
+  /* Rayed sparkle stars */
+  .stars i.ray {
+    width: 3px; height: 3px; border-radius: 50%;
+    background: #ffffff;
+    box-shadow:
+      0 0 6px rgba(255,255,255,1),
+      0 0 14px rgba(255,255,255,0.7),
+      0 0 22px rgba(255, 245, 210, 0.45);
+    overflow: visible;
+    animation: rayTwinkle 5s ease-in-out infinite;
+  }
+  .stars i.ray::before,
+  .stars i.ray::after {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+  .stars i.ray::before {
+    width: 36px; height: 1px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255,255,255,0.85) 50%,
+      transparent 100%);
+  }
+  .stars i.ray::after {
+    width: 1px; height: 36px;
+    background: linear-gradient(0deg,
+      transparent 0%,
+      rgba(255,255,255,0.85) 50%,
+      transparent 100%);
+  }
+  .stars i.ray.lg { width: 4px; height: 4px; }
+  .stars i.ray.lg::before { width: 56px; }
+  .stars i.ray.lg::after  { height: 56px; }
+  .stars i.ray.lg {
+    box-shadow:
+      0 0 8px rgba(255,255,255,1),
+      0 0 22px rgba(255,255,255,0.75),
+      0 0 36px rgba(255, 235, 180, 0.5);
+  }
+  @keyframes rayTwinkle {
+    0%, 100% { opacity: 0.45; transform: scale(0.8) rotate(0deg); }
+    50%      { opacity: 1;    transform: scale(1.3) rotate(45deg); }
+  }
+
+  /* ---------- Section primitives ---------- */
+  section.block { padding: 100px 0; position: relative; }
+  .section-head {
+    display: flex; align-items: end; justify-content: space-between; gap: 48px;
+    margin-bottom: 56px; padding-bottom: 28px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .section-head .num { font-family: var(--mono); font-size: 12px; letter-spacing: 0.18em; opacity: 0.5; }
+  @media (max-width: 720px) { .section-head { flex-direction: column; align-items: start; } }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 80px; align-items: start; }
+  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 48px; } }
+  .author-photo {
+    position: relative; border-radius: 4px; overflow: hidden;
+    box-shadow: 0 24px 50px -22px rgba(26, 44, 78, 0.4);
+  }
+  .author-photo img { width: 100%; height: auto; display: block; }
+  .author-photo .caption {
+    position: absolute; bottom: 16px; left: 16px;
+    background: rgba(26, 44, 78, 0.85); color: var(--cream);
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 6px 12px; border-radius: 999px;
+  }
+  .about-body p { font-family: var(--serif); font-size: 19px; line-height: 1.7; color: rgba(26, 44, 78, 0.8); }
+  .about-body .lead::first-letter {
+    font-family: var(--serif); font-size: 56px; float: left; line-height: 0.9;
+    margin: 6px 12px 0 0; color: var(--apricot); font-style: italic; font-weight: 500;
+  }
+  .factoids {
+    margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; border-top: 1px solid var(--line-soft); padding-top: 28px;
+  }
+  .factoids div { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.7; line-height: 1.5; }
+  .factoids strong {
+    display: block; font-family: var(--serif); font-style: italic; font-size: 17px;
+    opacity: 1; letter-spacing: 0; text-transform: none; color: var(--ink); margin-top: 4px; font-weight: 500;
+  }
+  @media (max-width: 720px) { .factoids { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- Books page ---------- */
+  .shelf {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 80px; margin-top: 24px;
+    align-items: start;
+    perspective: 1800px;
+  }
+  @media (max-width: 720px) { .shelf { grid-template-columns: 1fr; gap: 72px; } }
+  .shelf-card {
+    background: transparent; border: 0; padding: 0; cursor: pointer;
+    color: inherit; text-align: left; font-family: inherit;
+    display: flex; flex-direction: column; gap: 32px;
+    transition: transform 0.45s cubic-bezier(.2,.7,.2,1);
+  }
+  .shelf-cover {
+    position: relative;
+    aspect-ratio: 1/1;
+    transform-style: preserve-3d;
+    transform: rotateY(-22deg);
+    transition: transform 0.55s cubic-bezier(.2,.7,.2,1);
+    margin-left: 22px;
+    filter: drop-shadow(28px 32px 36px rgba(26, 44, 78, 0.32))
+            drop-shadow(8px 12px 18px rgba(26, 44, 78, 0.18));
+    will-change: transform;
+  }
+  .shelf-card:hover .shelf-cover { transform: rotateY(-8deg) translateY(-6px); }
+
+  .shelf-cover .face {
+    position: absolute; inset: 0;
+    border-radius: 2px 6px 6px 2px;
+    overflow: hidden;
+    background: var(--cream-2);
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.25),
+      inset 6px 0 14px -6px rgba(0,0,0,0.35);
+  }
+  .shelf-cover .face img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    object-position: center top;
+  }
+  .shelf-cover.book-dream .face img { object-position: center 8%; }
+  .shelf-cover .face::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(115deg,
+      rgba(255,255,255,0) 38%,
+      rgba(255,255,255,0.22) 50%,
+      rgba(255,255,255,0) 62%);
+    transform: translateX(-110%);
+    transition: transform 0.9s cubic-bezier(.2,.7,.2,1);
+    pointer-events: none;
+  }
+  .shelf-card:hover .shelf-cover .face::after { transform: translateX(110%); }
+
+  .shelf-cover .spine {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 0;
+    width: 44px;
+    transform: rotateY(-90deg);
+    transform-origin: left center;
+    border-radius: 2px 0 0 2px;
+    background: linear-gradient(90deg,
+      rgba(0,0,0,0.45) 0%,
+      rgba(0,0,0,0.15) 35%,
+      rgba(0,0,0,0.30) 70%,
+      rgba(0,0,0,0.55) 100%);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+  }
+  .shelf-cover .spine::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: var(--spine, #2a3a52);
+    mix-blend-mode: multiply;
+    opacity: 0.85;
+  }
+  .shelf-cover .spine::after {
+    content: attr(data-title);
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    transform-origin: center;
+    white-space: nowrap;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.78);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+
+  .shelf-cover .pages-top,
+  .shelf-cover .pages-bottom,
+  .shelf-cover .pages-right {
+    position: absolute;
+    background:
+      repeating-linear-gradient(90deg,
+        #f1ead9 0px, #f1ead9 1px,
+        #d9cfb6 1px, #d9cfb6 2px);
+  }
+  .shelf-cover .pages-top {
+    top: 0; left: 0; right: 0;
+    height: 10px;
+    transform: rotateX(90deg);
+    transform-origin: top center;
+    background:
+      repeating-linear-gradient(90deg,
+        #f5efde 0px, #f5efde 1px,
+        #ddd2b9 1px, #ddd2b9 2px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .shelf-cover .pages-bottom {
+    bottom: 0; left: 0; right: 0;
+    height: 10px;
+    transform: rotateX(-90deg);
+    transform-origin: bottom center;
+    background:
+      repeating-linear-gradient(90deg,
+        #e8dfc6 0px, #e8dfc6 1px,
+        #cfc2a1 1px, #cfc2a1 2px);
+  }
+  .shelf-cover .pages-right {
+    top: 0; bottom: 0; right: 0;
+    width: 10px;
+    transform: rotateY(90deg);
+    transform-origin: right center;
+    background:
+      repeating-linear-gradient(0deg,
+        #f1ead9 0px, #f1ead9 1px,
+        #d9cfb6 1px, #d9cfb6 2px);
+    box-shadow: inset -1px 0 0 rgba(0,0,0,0.15);
+  }
+
+  .shelf-cover.book-dream { --spine: #1c2f4d; }
+  .shelf-cover.book-sett  { --spine: #1a1410; }
+  .shelf-meta { display: flex; flex-direction: column; gap: 8px; }
+  .shelf-meta .num {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em;
+    text-transform: uppercase; opacity: 0.55;
+  }
+  .shelf-meta h3 {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-size: clamp(26px, 2.5vw, 34px); line-height: 1.15;
+  }
+  .shelf-meta .age {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--apricot);
+  }
+  .shelf-meta .open {
+    margin-top: 4px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--sans); font-size: 13px; font-weight: 500;
+    color: var(--ink); opacity: 0.75;
+    transition: opacity 0.2s, gap 0.2s;
+  }
+  .shelf-card:hover .shelf-meta .open { opacity: 1; gap: 12px; }
+  .shelf-meta .open .arrow { transition: transform 0.2s; }
+  .shelf-card:hover .shelf-meta .open .arrow { transform: translateX(4px); }
+
+  .back-to-shelf {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; border: 0; padding: 8px 0; margin-bottom: 32px;
+    cursor: pointer; color: var(--ink); opacity: 0.7;
+    font-family: var(--sans); font-size: 13px; font-weight: 500;
+    transition: opacity 0.2s, gap 0.2s;
+  }
+  .back-to-shelf:hover { opacity: 1; gap: 14px; }
+  .back-to-shelf .arr { transition: transform 0.2s; display: inline-block; }
+  .back-to-shelf:hover .arr { transform: translateX(-3px); }
+
+  .cover-image {
+    position: absolute; inset: 0;
+    border-radius: 6px; overflow: hidden;
+    box-shadow:
+      0 30px 60px -20px rgba(26, 44, 78, 0.5),
+      0 12px 30px -12px rgba(26, 44, 78, 0.3),
+      inset 0 0 0 1px rgba(255,255,255,0.1);
+  }
+  .cover-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ---------- Book image gallery (slideshow) ---------- */
+  .book-gallery {
+    position: relative;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .book-gallery::before {
+    content: ""; position: absolute; inset: -28px -28px auto auto;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(185, 210, 234, 0.55) 0%, rgba(185, 210, 234, 0) 65%);
+    z-index: -1; border-radius: 50%;
+  }
+  .gallery-track {
+    position: relative;
+    aspect-ratio: 3/4;
+    border-radius: 6px; overflow: hidden;
+    box-shadow:
+      0 30px 60px -20px rgba(26, 44, 78, 0.5),
+      0 12px 30px -12px rgba(26, 44, 78, 0.3),
+      inset 0 0 0 1px rgba(255,255,255,0.05);
+    background: var(--cream-2);
+  }
+  .gallery-slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+  .gallery-slide.is-on { opacity: 1; pointer-events: auto; }
+  .gallery-slide img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top; display: block;
+  }
+  .gallery-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 14px; gap: 8px;
+  }
+  .gallery-btn {
+    flex-shrink: 0;
+    background: rgba(26,44,78,0.07); border: 1px solid var(--line);
+    border-radius: 50%; width: 36px; height: 36px;
+    cursor: pointer; color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; transition: all 0.2s;
+    padding: 0;
+  }
+  .gallery-btn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+  .gallery-dots {
+    display: flex; gap: 5px; align-items: center;
+    flex-wrap: wrap; justify-content: center; flex: 1;
+  }
+  .gallery-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(26,44,78,0.2); cursor: pointer;
+    transition: background 0.2s, transform 0.2s; flex-shrink: 0;
+  }
+  .gallery-dot.is-on { background: var(--apricot); transform: scale(1.35); }
+  .gallery-counter {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+    opacity: 0.5; white-space: nowrap; flex-shrink: 0;
+  }
+
+  .books-tabs {
+    display: flex; gap: 12px; margin-bottom: 64px;
+    border-bottom: 1px solid var(--line-soft);
+    padding-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .books-tab {
+    background: transparent; border: 0; cursor: pointer;
+    padding: 14px 4px; margin: 0 16px;
+    font-family: var(--serif); font-style: italic;
+    font-size: 22px; color: var(--ink); opacity: 0.4;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: opacity 0.2s, border-color 0.2s;
+  }
+  .books-tab:first-child { margin-left: 0; }
+  .books-tab:hover { opacity: 0.7; }
+  .books-tab.is-on { opacity: 1; border-color: var(--apricot); }
+  .books-tab .num {
+    display: inline-block; font-family: var(--mono); font-style: normal;
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    opacity: 0.6; margin-right: 10px;
+  }
+  .book-panel { display: none; }
+  .book-panel.is-on { display: block; animation: pageIn 0.4s ease; }
+
+  .book-hero { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 80px; align-items: center; margin-bottom: 96px; }
+  [data-book-panel="dream"] .book-hero { display: flex; flex-direction: row; align-items: flex-start; gap: 40px; margin-bottom: 96px; }
+  [data-book-panel="dream"] .book-gallery { flex-shrink: 0; display: flex; flex-direction: column; max-width: 100%; margin-bottom: 0; }
+  [data-book-panel="dream"] .gallery-track { aspect-ratio: 6/7; height: 68vh; min-height: 440px; }
+  [data-book-panel="dream"] .book-info { flex: 1; min-width: 260px; max-width: none; }
+  [data-book-panel="dream"] .gallery-nav { margin-top: 8px; }
+  [data-book-panel="dream"] .gallery-dots { flex-wrap: nowrap; }
+  [data-book-panel="dream"] .gallery-btn { width: 26px; height: 26px; font-size: 12px; }
+  [data-book-panel="dream"] .gallery-dot { width: 5px; height: 5px; }
+  [data-book-panel="dream"] .gallery-counter { font-size: 10px; }
+  [data-book-panel="dream"] .gallery-track { background: transparent; box-shadow: none; border-radius: 0; }
+  [data-book-panel="dream"] .gallery-slide img { object-fit: cover; object-position: center top; filter: drop-shadow(0 16px 40px rgba(26,44,78,0.32)); }
+  [data-book-panel="dream"] .gallery-slide.slide-contain img { object-fit: contain; object-position: center center; }
+  [data-book-panel="dream"] .gallery-slide:nth-child(4),
+  [data-book-panel="dream"] .gallery-slide:nth-child(6),
+  [data-book-panel="dream"] .gallery-slide:nth-child(7) { background: #ffffff; }
+  [data-book-panel="dream"] .gallery-slide:first-child img { object-position: center 5%; }
+  [data-book-panel="dream"] .gallery-slide:nth-child(5) img  { object-position: center 90%; }
+  [data-book-panel="dream"] .gallery-slide:nth-child(7) img  { object-position: center 90%; }
+  [data-book-panel="dream"] .gallery-slide:nth-child(10) img { object-position: center 90%; }
+  [data-book-panel="sett"] .book-hero { display: flex; flex-direction: row; align-items: flex-start; gap: 40px; margin-bottom: 96px; }
+  [data-book-panel="sett"] .book-gallery { flex-shrink: 0; display: flex; flex-direction: column; max-width: 100%; margin-bottom: 0; }
+  [data-book-panel="sett"] .gallery-track { aspect-ratio: 6/7; height: 68vh; min-height: 440px; background: transparent; box-shadow: none; border-radius: 0; }
+  [data-book-panel="sett"] .book-info { flex: 1; min-width: 260px; max-width: none; }
+  [data-book-panel="sett"] .gallery-nav { margin-top: 8px; }
+  [data-book-panel="sett"] .gallery-dots { flex-wrap: nowrap; }
+  [data-book-panel="sett"] .gallery-btn { width: 26px; height: 26px; font-size: 12px; }
+  [data-book-panel="sett"] .gallery-dot { width: 5px; height: 5px; }
+  [data-book-panel="sett"] .gallery-counter { font-size: 10px; }
+  [data-book-panel="sett"] .gallery-slide img { object-fit: cover; object-position: center top; filter: drop-shadow(0 16px 40px rgba(26,44,78,0.32)); }
+  [data-book-panel="sett"] .gallery-slide:nth-child(4) { background: #ffffff; }
+  [data-book-panel="sett"] .gallery-slide:nth-child(4) img { object-fit: contain; object-position: center center; filter: none; }
+  @media (max-width: 900px) { .book-hero { grid-template-columns: 1fr; gap: 48px; } }
+  .cover-wrap {
+    position: relative; aspect-ratio: 4/5; max-width: 380px; margin: 0 auto;
+  }
+  .cover-wrap::before {
+    content: ""; position: absolute; inset: -28px -28px auto auto;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(185, 210, 234, 0.55) 0%, rgba(185, 210, 234, 0) 65%);
+    z-index: -1; border-radius: 50%;
+  }
+  .cover {
+    position: absolute; inset: 0;
+    border-radius: 6px; overflow: hidden;
+    box-shadow:
+      0 30px 60px -20px rgba(26, 44, 78, 0.5),
+      0 12px 30px -12px rgba(26, 44, 78, 0.3),
+      inset 0 0 0 1px rgba(255,255,255,0.05);
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 36px 32px;
+    color: var(--cream);
+  }
+  .cover.dream { background: linear-gradient(155deg, #1c3a64 0%, #3a6aa3 55%, #6e9bc8 100%); }
+  .cover.sett  { background: linear-gradient(155deg, #243d52 0%, #44617c 50%, #7d99af 100%); }
+  .cover .stars-bg {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.8) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 70% 18%, rgba(255,255,255,0.9) 50%, transparent 51%),
+      radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,0.6) 50%, transparent 51%),
+      radial-gradient(1px 1px at 35% 75%, rgba(255,255,255,0.7) 50%, transparent 51%),
+      radial-gradient(2px 2px at 55% 50%, rgba(255,255,255,0.5) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 12% 65%, rgba(255,255,255,0.55) 50%, transparent 51%);
+  }
+  .cover .moon {
+    position: absolute; right: 32px; top: 90px;
+    width: 64px; height: 64px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f0f5fb, #b9d2ea);
+    box-shadow: 0 0 50px rgba(185, 210, 234, 0.55);
+  }
+  .cover .cover-eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.7; z-index: 1; }
+  .cover .cover-title { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 38px; line-height: 1.05; z-index: 1; }
+  .cover .cover-author { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.85; z-index: 1; }
+  .cover .placeholder-note {
+    position: absolute; bottom: 12px; left: 12px;
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em;
+    color: rgba(245, 239, 226, 0.45); text-transform: uppercase;
+  }
+
+  .book-info .age {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--apricot); margin-bottom: 16px;
+  }
+  .book-info h2 { font-style: italic; font-weight: 400; }
+  .book-info .desc { font-size: 16px; line-height: 1.7; color: rgba(26, 44, 78, 0.78); max-width: 56ch; margin-top: 24px; }
+  .book-info .questions {
+    margin: 28px 0;
+    padding: 20px 26px;
+    border-left: 2px solid var(--apricot);
+    background: rgba(26, 44, 78, 0.04);
+    font-family: var(--serif); font-style: italic;
+    font-size: 18px; line-height: 1.6; color: var(--ink);
+  }
+  .book-info .questions p { margin: 0 0 0.4em; }
+  .book-info .questions p:last-child { margin: 0; }
+
+  .sub-head {
+    display: flex; align-items: end; justify-content: space-between; gap: 24px;
+    margin: 80px 0 32px; padding-bottom: 18px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .sub-head h3 { font-style: italic; }
+  .sub-head .eyebrow { font-size: 10px; }
+
+  .buy-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
+  .buy-btns .btn { flex: 1; justify-content: center; }
+  .buy-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  @media (max-width: 720px) { .buy-grid { grid-template-columns: 1fr; } }
+  .buy-card {
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    background: rgba(26, 44, 78, 0.03);
+    border-radius: 8px;
+    text-decoration: none; color: var(--ink);
+    transition: all 0.25s;
+  }
+  .buy-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--apricot);
+    background: rgba(26, 44, 78, 0.06);
+    box-shadow: 0 16px 40px -12px rgba(26, 44, 78, 0.15);
+  }
+  .buy-card .vendor {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .buy-card .arr { transition: transform 0.2s; }
+  .buy-card:hover .arr { transform: translate(2px, -2px); color: var(--apricot); opacity: 1; }
+  .buy-card .format { font-family: var(--serif); font-style: italic; font-size: 22px; font-weight: 400; }
+  .buy-card .desc-line { font-size: 13px; opacity: 0.65; }
+  .buy-region {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--apricot); margin-top: 28px; margin-bottom: 12px;
+  }
+  .buy-region:first-of-type { margin-top: 0; }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  @media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  .gallery .tile {
+    aspect-ratio: 1/1;
+    background: rgba(26, 44, 78, 0.02);
+    border: 1px solid var(--line-soft);
+    border-radius: 6px;
+    position: relative; overflow: hidden;
+    background-image: repeating-linear-gradient(45deg,
+      rgba(26, 44, 78, 0.04) 0px, rgba(26, 44, 78, 0.04) 1px,
+      transparent 1px, transparent 14px);
+    transition: transform 0.25s, border-color 0.25s;
+  }
+  .gallery .tile:hover { transform: translateY(-2px); border-color: var(--apricot); }
+  .gallery .tile span {
+    position: absolute; bottom: 12px; left: 12px;
+    font-family: var(--mono); font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--ink); opacity: 0.45;
+  }
+
+  .review-carousel { overflow: hidden; }
+  .rc-track { display: flex; transition: transform 0.45s cubic-bezier(0.4,0,0.2,1); }
+  .rc-slide { min-width: 100%; box-sizing: border-box; }
+  .rc-nav { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 24px; }
+  .rc-btn { background: none; border: 1px solid var(--line); border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 18px; color: var(--ink-2); transition: border-color 0.2s, color 0.2s; display: flex; align-items: center; justify-content: center; }
+  .rc-btn:hover { border-color: var(--apricot); color: var(--apricot); }
+  .rc-dots { display: flex; gap: 8px; align-items: center; }
+  .rc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); cursor: pointer; transition: background 0.25s, transform 0.25s; border: none; padding: 0; }
+  .rc-dot.is-active { background: var(--apricot); transform: scale(1.35); }
+  .review {
+    border: 1px solid var(--line);
+    background: rgba(26, 44, 78, 0.03);
+    padding: 28px; border-radius: 8px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .review.feature { grid-column: span 2; padding: 36px; background: rgba(26, 44, 78, 0.05); }
+  @media (max-width: 720px) { .review.feature { grid-column: auto; padding: 28px; } }
+  .review .stars { position: static; color: var(--apricot); font-size: 18px; letter-spacing: 6px; margin-bottom: 12px; }
+  .review blockquote {
+    margin: 0; font-family: var(--serif); font-size: 17px; line-height: 1.6;
+    font-style: italic; color: var(--ink);
+  }
+  .review.feature blockquote { font-size: 22px; }
+  .review .attrib {
+    display: flex; align-items: center; gap: 14px;
+    border-top: 1px solid var(--line-soft); padding-top: 16px; margin-top: auto;
+  }
+  .review .av {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(26, 44, 78, 0.1); color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-style: italic; font-size: 16px;
+  }
+  .review.feature .av { background: var(--apricot); }
+  .review .who { font-size: 13px; font-weight: 500; }
+  .review .where { font-size: 11px; opacity: 0.6; font-family: var(--mono); letter-spacing: 0.06em; }
+
+  .placeholder {
+    border: 1px dashed rgba(26, 44, 78, 0.2);
+    background:
+      repeating-linear-gradient(45deg,
+        rgba(26, 44, 78, 0.03) 0px, rgba(26, 44, 78, 0.03) 1px,
+        transparent 1px, transparent 14px),
+      rgba(26, 44, 78, 0.02);
+    border-radius: 8px;
+    padding: 36px;
+    text-align: center;
+    color: rgba(26, 44, 78, 0.6);
+  }
+  .placeholder .label {
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    opacity: 0.7; margin-bottom: 8px;
+  }
+  .placeholder .what { font-family: var(--serif); font-style: italic; font-size: 18px; }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    background:
+      radial-gradient(80% 60% at 50% 100%, rgba(155, 189, 224, 0.3), transparent 60%),
+      var(--paper);
+    color: var(--ink);
+    padding: 120px 0 80px;
+    min-height: calc(100vh - 64px);
+  }
+  .contact h2 { font-style: italic; font-weight: 300; text-align: center; max-width: 800px; margin: 0 auto 24px; }
+  .contact .lead { text-align: center; color: rgba(26, 44, 78, 0.7); max-width: 540px; margin: 0 auto 56px; }
+  .contact-form { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .contact-form .full { grid-column: span 2; }
+  .field label {
+    display: block; font-family: var(--mono); font-size: 13px;
+    letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px; opacity: 0.7;
+  }
+  html[data-lang="zh"] .field label {
+    font-family: var(--sans); font-size: 15px; letter-spacing: 0.04em; text-transform: none;
+  }
+  .field input, .field textarea, .field select {
+    width: 100%; padding: 14px 16px;
+    background: rgba(26, 44, 78, 0.04);
+    border: 1px solid rgba(26, 44, 78, 0.18);
+    border-radius: 6px; color: var(--ink);
+    font-family: var(--sans); font-size: 14px;
+    transition: all 0.2s;
+  }
+  .field textarea { resize: vertical; min-height: 120px; }
+  .field input:focus, .field textarea:focus, .field select:focus {
+    outline: 0; border-color: var(--apricot);
+    background: rgba(26, 44, 78, 0.06);
+  }
+  .submit-row {
+    grid-column: span 2;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    flex-wrap: wrap; margin-top: 8px;
+  }
+  .contact-form .btn { background: var(--apricot); border-color: var(--apricot); color: var(--ink); }
+  .contact-form .btn:hover { background: #80b5dd; }
+  .socials { display: flex; gap: 12px; align-items: center; }
+  .socials a {
+    width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(26, 44, 78, 0.2); border-radius: 50%;
+    color: var(--ink); text-decoration: none; font-size: 14px;
+    transition: all 0.2s;
+  }
+  .socials a:hover { background: var(--ink); color: var(--cream); }
+  .footer {
+    margin-top: 100px; padding-top: 28px;
+    border-top: 1px solid rgba(26, 44, 78, 0.12);
+    display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em;
+    opacity: 0.5; text-transform: uppercase;
+  }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--ink); color: var(--cream);
+    padding: 12px 20px; border-radius: 999px;
+    font-size: 13px; box-shadow: 0 16px 40px -10px rgba(0,0,0,0.4);
+    opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+
+<body>
+
+<!-- ========== NAV ========== -->
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <button class="brand" data-tab-go="home">
+      <span>Vanessa Cai</span>
+    </button>
+    <div class="nav-links">
+      <button class="nav-tab is-on" data-tab="home"><span class="en">Home</span><span class="zh">首页</span></button>
+      <button class="nav-tab" data-tab="about"><span class="en">About</span><span class="zh">关于作者</span></button>
+      <button class="nav-tab" data-tab="books"><span class="en">Books</span><span class="zh">书籍</span></button>
+      <button class="nav-tab" data-tab="contact"><span class="en">Contact</span><span class="zh">联系</span></button>
+      <div class="lang-toggle" role="tablist" aria-label="Language">
+        <button data-lang-btn="en" class="is-on">EN</button>
+        <button data-lang-btn="zh">中</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HOME ========== -->
+<main class="page is-on" data-page="home">
+  <section class="home is-on">
+    <div class="stars" aria-hidden="true" id="starfield"></div>
+    <div class="moon-deco" aria-hidden="true"></div>
+
+    <div class="home-inner">
+      <div class="home-line" aria-label="In the dark night, We, together, find the colorful path of light!">
+        <!-- English -->
+        <div class="en">
+          <span class="word dim">In</span>
+          <span class="word dim">the</span>
+          <span class="word dim">dark</span>
+          <span class="word dim">night,</span>
+          <br>
+          <span class="word">We,</span>
+          <span class="word">together,</span>
+          <br>
+          <span class="word bright">find</span>
+          <span class="word bright">the</span>
+          <span class="word bright">colorful</span>
+          <span class="word bright">path</span>
+          <span class="word bright">of</span>
+          <span class="word bright">light!</span>
+        </div>
+        <!-- Chinese -->
+        <div class="zh">
+          <span class="word dim">在</span>
+          <span class="word dim">漆黑</span>
+          <span class="word dim">的</span>
+          <span class="word dim">夜里，</span>
+          <br>
+          <span class="word">我们，</span>
+          <span class="word">一起，</span>
+          <br>
+          <span class="word bright">寻找</span>
+          <span class="word bright">那条</span>
+          <span class="word bright">彩色的</span>
+          <span class="word bright">光之路。</span>
+        </div>
+      </div>
+
+      <div class="home-cta">
+        <button class="btn" data-tab-go="books">
+          <span class="en">Books</span>
+          <span class="zh">书籍</span>
+          <span class="arrow">→</span>
+        </button>
+        <button class="btn" data-tab-go="about">
+          <span class="en">Meet Vanessa</span>
+          <span class="zh">认识 Vanessa</span>
+        </button>
+      </div>
+
+      <div class="home-meta">
+        <span class="en">For dreams of all ages</span>
+        <span class="zh">致我们人生时光里的所有梦想</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========== ABOUT ========== -->
+<main class="page" data-page="about">
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 style="margin-top:10px;">
+            <span class="en">About <em>Vanessa</em></span>
+            <span class="zh">关于<em>作者</em></span>
+          </h2>
+        </div>
+        <span class="eyebrow en">Banking professional · daughter · mother</span>
+        <span class="eyebrow zh">银行从业者 · 女儿 · 母亲</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="author-photo">
+          <img src="Assets/Author.jpg" alt="Vanessa Cai">
+        </div>
+
+        <div class="about-body">
+          <div class="en">
+            <p class="lead">Vanessa Cai is a banking professional based in Melbourne, Australia. Her passion for storytelling has been a lifelong companion, nurtured during her years as a weekend teacher, where she delighted in sharing stories that sparked imagination and joy in children.</p>
+            <p>Vanessa's love for understanding human emotions and experiences once inspired dreams of becoming a psychologist. This empathetic insight shines through in her writing, blending creativity with a heartfelt understanding of life's challenges.</p>
+            <p>Her novels are touching tales crafted for children — and for the grown-ups walking beside them. More than stories about dreams, they are journeys of resilience, courage, and embracing life's challenges — books that resonate with readers of all ages.</p>
+          </div>
+          <div class="zh">
+            <p class="lead">蔡女士是一位在澳大利亚墨尔本银行业从业的专业人士。她一直热爱讲故事——曾经多年担任周末教师，与孩子们分享故事，激发他们的想象力。她自己的想象力，也从童年起从未褪色。</p>
+            <p>她曾立志成为一名心理学工作者，因为她对他人的情感和经历富有洞察力，充满同理心，并愿意帮助他们走出心理困境。</p>
+            <p>她的作品写给孩子，也写给陪伴在他们身边的大人——不仅是关于童话和故事，更是关于韧性、勇气，与拥抱挑战的旅程。</p>
+          </div>
+
+          <div class="factoids">
+            <div><span class="en">Based in</span><span class="zh">所在地</span><strong>Melbourne, AU</strong></div>
+            <div><span class="en">Day job</span><span class="zh">本职</span><strong><span class="en">Banking</span><span class="zh">银行业</span></strong></div>
+            <div><span class="en">Books published</span><span class="zh">已出版</span><strong>2</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========== BOOKS ========== -->
+<main class="page" data-page="books">
+  <section class="block">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 style="margin-top:10px;">
+            <span class="en">The <em>Books</em></span>
+            <span class="zh"><em>作品集</em></span>
+          </h2>
+        </div>
+        <span class="eyebrow en">Novels · English &amp; Chinese editions</span>
+        <span class="eyebrow zh">共两部 · 中英双语版</span>
+      </div>
+
+      <!-- ===== SHELF (entry point) ===== -->
+      <div class="book-panel is-on" data-book-panel="shelf">
+        <div class="shelf">
+          <button class="shelf-card" data-book-go="dream" aria-label="Open The Secret of Dreamland">
+            <div class="shelf-cover book-dream">
+              <div class="spine" data-title="The Secret of Dreamland"></div>
+              <div class="face">
+                <img src="assets/cover-dreamland.jpg" alt="The Secret of Dreamland — book cover">
+              </div>
+              <div class="pages-top"></div>
+              <div class="pages-bottom"></div>
+              <div class="pages-right"></div>
+            </div>
+            <div class="shelf-meta">
+
+              <h3>
+                <span class="en">The Secret of Dreamland</span>
+                <span class="zh">寻找梦境之城</span>
+              </h3>
+              <span class="age">
+                <span class="en">✦  Reading age 5 – 12</span>
+                <span class="zh">✦  适龄读者 5 – 12 岁</span>
+              </span>
+              <span class="open">
+                <span class="en">Open the book</span>
+                <span class="zh">打开这本书</span>
+                <span class="arrow">→</span>
+              </span>
+            </div>
+          </button>
+
+          <button class="shelf-card" data-book-go="sett" aria-label="Open Beyond the Sett">
+            <div class="shelf-cover book-sett">
+              <div class="spine" data-title="Beyond the Sett"></div>
+              <div class="face">
+                <img src="assets/cover-beyond-the-sett.jpg" alt="Beyond the Sett — book cover">
+              </div>
+              <div class="pages-top"></div>
+              <div class="pages-bottom"></div>
+              <div class="pages-right"></div>
+            </div>
+            <div class="shelf-meta">
+
+              <h3>
+                <span class="en">Beyond the Sett</span>
+                <span class="zh">Beyond the Sett</span>
+              </h3>
+              <span class="age">
+                <span class="en">✦  Reading age 5 – 12</span>
+                <span class="zh">✦  适龄读者 5 – 12 岁</span>
+              </span>
+              <span class="open">
+                <span class="en">Open the book</span>
+                <span class="zh">打开这本书</span>
+                <span class="arrow">→</span>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== BOOK 1: Dreamland ===== -->
+      <div class="book-panel" data-book-panel="dream">
+        <button class="back-to-shelf" data-book-go="shelf">
+          <span class="arr">←</span>
+          <span class="en">Back to bookshelf</span>
+          <span class="zh">返回书架</span>
+        </button>
+        <div class="book-hero">
+          <div class="book-gallery" id="bookGalleryDream">
+            <div class="gallery-track">
+              <div class="gallery-slide is-on"><img src="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%20Cover.jpg" data-src-en="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%20Cover.jpg" data-src-zh="Assets/The%20Secret%20of%20Dreamland/Chinese/封面.png" alt="Cover"></div>
+              <div class="gallery-slide"><img src="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%209.png" data-src-en="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%209.png" data-src-zh="Assets/The%20Secret%20of%20Dreamland/Chinese/致和感谢.png" alt="Sample Page 9"></div>
+              <div class="gallery-slide"><img src="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%201.png" data-src-en="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%201.png" data-src-zh="Assets/The%20Secret%20of%20Dreamland/Chinese/内页1.png" alt="Sample Page 1"></div>
+              <div class="gallery-slide slide-contain"><img src="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%202.png" data-src-en="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%202.png" data-src-zh="Assets/The%20Secret%20of%20Dreamland/Chinese/内页2.png" alt="Sample Page 2"></div>
+              <div class="gallery-slide"><img src="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%203.png" data-src-en="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%203.png" data-src-zh="Assets/The%20Secret%20of%20Dreamland/Chinese/内页3.png" alt="Sample Page 3"></div>
+              <div class="gallery-slide slide-contain"><img src="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%204.png" data-src-en="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%204.png" data-src-zh="Assets/The%20Secret%20of%20Dreamland/Chinese/内页4.png" alt="Sample Page 4"></div>
+              <div class="gallery-slide slide-contain"><img src="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%205.png" data-src-en="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%205.png" data-src-zh="Assets/The%20Secret%20of%20Dreamland/Chinese/内页5.png" alt="Sample Page 5"></div>
+              <div class="gallery-slide"><img src="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%206.png" data-src-en="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%206.png" data-src-zh="Assets/The%20Secret%20of%20Dreamland/Chinese/内页6.png" alt="Sample Page 6"></div>
+              <div class="gallery-slide"><img src="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%207.png" data-src-en="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%207.png" data-src-zh="Assets/The%20Secret%20of%20Dreamland/Chinese/内页7.png" alt="Sample Page 7"></div>
+              <div class="gallery-slide"><img src="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%208.png" data-src-en="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%208.png" data-src-zh="Assets/The%20Secret%20of%20Dreamland/Chinese/内页8.png" alt="Sample Page 8"></div>
+              <div class="gallery-slide"><img src="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%20Back%20Cover.jpg" data-src-en="Assets/The%20Secret%20of%20Dreamland/English/The%20Secret%20of%20Dreamland%20Sample%20Page%20Back%20Cover.jpg" data-src-zh="Assets/The%20Secret%20of%20Dreamland/Chinese/封底.png" alt="Back Cover"></div>
+            </div>
+            <div class="gallery-nav">
+              <button type="button" class="gallery-btn" id="galleryPrev" aria-label="Previous">←</button>
+              <div class="gallery-dots" id="galleryDots"></div>
+              <span class="gallery-counter"><span id="galleryCurrent">1</span> / 11</span>
+              <button type="button" class="gallery-btn" id="galleryNext" aria-label="Next">→</button>
+            </div>
+          </div>
+
+          <div class="book-info">
+            <div class="age">
+              <span class="en">✦  Reading age 5 – 12</span>
+              <span class="zh">✦  适龄读者 5 – 12 岁</span>
+            </div>
+            <h2>
+              <span class="en">The Secret of Dreamland</span>
+              <span class="zh">寻找梦境之城</span>
+            </h2>
+            <div class="en">
+              <p class="desc">Aaron, a curious and determined 7-year-old boy, was haunted by troubling nightmares. His mother shared an old tale: <em>uncover the secret of Dreamland, and the nightmares would never trouble us again.</em> Inspired by the story, Aaron dived into research, and one day, he managed to set out on a journey of discovery.</p>
+              <div class="questions">
+                <p>How would he find Dreamland?</p>
+                <p>What magical wonders awaited him there?</p>
+                <p>And could the secret truly be uncovered?</p>
+              </div>
+              <p class="desc">Join Aaron on an enchanting adventure filled with joy, mystery, and healing — a heartwarming tale that inspires young readers to face their fears with hope and determination.</p>
+            </div>
+            <div class="zh">
+              <p class="desc">艾伦是一个充满好奇心和决心的 7 岁男孩，却一直被噩梦困扰。妈妈告诉了他一个古老的传说：<em>揭开梦境之城的秘密，噩梦就再也不会困扰我们。</em>这让艾伦深受启发，他开始研究、寻找，终于有一天，踏上了通往梦境之城的旅程。</p>
+              <div class="questions">
+                <p>他将如何找到梦境之城？</p>
+                <p>那里会有怎样的神奇景象？</p>
+                <p>梦境之城的秘密，真的能被揭开吗？</p>
+              </div>
+              <p class="desc">跟随艾伦展开这段充满欢笑、神秘与治愈的奇妙旅程——一个温暖人心的故事，激励年轻读者以希望和决心，面对内心的恐惧。</p>
+            </div>
+            <div class="buy-now-label" style="margin-top: 28px; margin-bottom: 12px; font-family: var(--sans); font-weight: 600; font-size: 22px; letter-spacing: 0.05em; color: var(--ink);"><span class="en">Buy Now</span><span class="zh">立即购买</span></div>
+            <div class="buy-btns">
+              <a class="btn en" href="https://www.amazon.com.au/Secret-Dreamland-Vanessa-Cai-ebook/dp/B0DSG725DX/ref=tmm_kin_swatch_0" target="_blank" rel="noopener">
+                Amazon
+                <span class="arrow">↗</span>
+              </a>
+              <a class="btn" href="https://tinyurl.com/y5e8he7r" target="_blank" rel="noopener">
+                <span class="en">Lulu</span><span class="zh">Lulu</span>
+                <span class="arrow">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="sub-head">
+          <h3>
+            <span class="en">Words from <em>Readers</em></span>
+            <span class="zh">读者<em>心声</em></span>
+          </h3>
+        </div>
+
+        <div class="review-carousel" id="rcDream">
+          <div class="rc-track">
+            <div class="rc-slide">
+              <div class="review feature">
+                <div class="stars">★★★★★</div>
+                <blockquote>
+                  <span class="en">"I travelled along with Aaron — seeking, discovering, and experiencing adventures, laughter, and heartfelt moments. As the secret of Dreamland unfolded layer by layer, my fear of nightmares gradually melted away."</span>
+                  <span class="zh">"我跟随着艾伦的旅程一起前行、寻求和遇见，一起冒险、欢笑和感动；随着梦境之城的秘密层层揭开，我对噩梦的恐惧也慢慢消散。"</span>
+                </blockquote>
+                <div class="attrib">
+                  <div class="av">J</div>
+                  <div>
+                    <div class="who"><span class="en">The Author's son, age 13</span><span class="zh">作者 13 岁的儿子</span></div>
+                    <div class="where"><span class="en">First reader · Melbourne, 2024</span><span class="zh">第一位读者 · 墨尔本，2024</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="rc-slide">
+              <div class="review feature">
+                <div class="stars">★★★★★</div>
+                <blockquote>
+                  <span class="en">"After reading The Secret of Dreamland, I was deeply moved. After nights of nightmares, I would wake still gripped by fear: thoughts of my children's gentle faces, the things they wanted but couldn't have, all rushing back. That indescribable feeling was truly unbearable. Thank you, my dear daughter, for writing this book. It revealed its mysteries layer by layer, and I feel so much lighter and happier. Reading can truly heal the soul and nurture both mind and body."</span>
+                  <span class="zh">"读了《寻找梦境之城》后，感触颇深。这本书层层剖析了噩梦惊醒的痛苦根源，让我逐渐看清其中的奥秘，也让我对噩梦的恐惧慢慢消散。<br>过去，每当经历一整晚的噩梦，第二天清晨刚刚惊醒时，那种压抑的感觉仍然挥之不去。尤其是阴天的时候，我总会想到孩子乖巧的面孔，想到孩子想要却未能得到的东西……心里五味杂陈，难以言表，甚至感到生不如死！<br>感谢我亲爱的女儿，为我写了这本书，一步步揭开梦境之城的秘密，让我豁然开朗，心情无比轻松！这本书不仅带来了感悟，也让我更加相信，阅读能疗愈人心，滋养身心健康。<br>衷心感谢！"</span>
+                </blockquote>
+                <div class="attrib">
+                  <div class="av">C</div>
+                  <div>
+                    <div class="who"><span class="en">Author's Father</span><span class="zh">作者的父亲</span></div>
+                    <div class="where"><span class="en">Early reader · China, 2025</span><span class="zh">第一个读者 · 中国，2025</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="rc-slide">
+              <div class="review feature">
+                <div class="stars">★★★★★</div>
+                <blockquote>
+                  <span class="en">"A heartwarming tale where a mother helps her son overcome his nightmares — encouraging him to find joy and adventure in his dreams. More than a children's book, it's a conversation starter for families about overcoming fears."</span>
+                  <span class="zh">"一段温馨的故事，关于一位母亲如何帮助儿子克服噩梦——鼓励他在梦中寻找欢乐与冒险。它不只是一本童书，更是一家人谈论恐惧与勇气的开始。"</span>
+                </blockquote>
+                <div class="attrib">
+                  <div class="av">Y</div>
+                  <div>
+                    <div class="who"><span class="en">Amazon Reader</span><span class="zh">Amazon 读者</span></div>
+                    <div class="where"><span class="en">Australia · 2025</span><span class="zh">澳大利亚 · 2025</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="rc-slide">
+              <div class="review feature">
+                <div class="stars">★★★★★</div>
+                <blockquote>
+                  <span class="en">"Thank you for your amazing book. Now I know the secret of Dreamland. This is the best book yet, and it has lots of nice pictures."</span>
+                  <span class="zh">"谢谢你写了这么棒的书。现在我知道了梦境之城的秘密！这是我读过最好的书，里面还有很多漂亮的图画。"</span>
+                </blockquote>
+                <div class="attrib">
+                  <div class="av">C</div>
+                  <div>
+                    <div class="who"><span class="en">Amazon Reader · Age 8</span><span class="zh">Amazon 读者 · 8 岁</span></div>
+                    <div class="where"><span class="en">Australia · 2025</span><span class="zh">澳大利亚 · 2025</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="rc-slide">
+              <div class="review feature">
+                <div class="stars">★★★★★</div>
+                <blockquote>
+                  <span class="en">"Whimsical, thoughtful, sometimes laugh-out-loud — she weaves wild imagination together with real understanding of children's minds. The illustrations were created with her son using AI: a beautiful crossover."</span>
+                  <span class="zh">"故事充满奇思妙想，时而令人莞尔，时而引人深思——她把天马行空的想象与对儿童心理的理解巧妙结合。书中所有插图，都是她和儿子用 AI 共同完成的，是一次精彩的跨界尝试。"</span>
+                </blockquote>
+                <div class="attrib">
+                  <div class="av">L</div>
+                  <div>
+                    <div class="who"><span class="en">eBook Reader</span><span class="zh">电子书读者</span></div>
+                    <div class="where"><span class="en">Australia · 2025</span><span class="zh">澳大利亚 · 2025</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rc-nav">
+            <button type="button" class="rc-btn" data-dir="-1" aria-label="Previous">←</button>
+            <div class="rc-dots">
+              <span class="rc-dot is-active"></span>
+              <span class="rc-dot"></span>
+              <span class="rc-dot"></span>
+              <span class="rc-dot"></span>
+              <span class="rc-dot"></span>
+            </div>
+            <button type="button" class="rc-btn" data-dir="1" aria-label="Next">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== BOOK 2: Beyond the Sett ===== -->
+      <div class="book-panel" data-book-panel="sett">
+        <button class="back-to-shelf" data-book-go="shelf">
+          <span class="arr">←</span>
+          <span class="en">Back to bookshelf</span>
+          <span class="zh">返回书架</span>
+        </button>
+        <div class="book-hero">
+          <div class="book-gallery" id="bookGallerySett">
+            <div class="gallery-track">
+              <div class="gallery-slide is-on"><img src="Assets/Beyond%20the%20Sett/Book%20Cover%20size%20reduced.png" alt="Cover"></div>
+              <div class="gallery-slide"><img src="Assets/Beyond%20the%20Sett/Beyond%20the%20Sett%20Sample%20Page%201.png" alt="Sample Page 1"></div>
+              <div class="gallery-slide"><img src="Assets/Beyond%20the%20Sett/Beyond%20the%20Sett%20Sample%20Page%202.png" alt="Sample Page 2"></div>
+              <div class="gallery-slide"><img src="Assets/Beyond%20the%20Sett/Beyond%20the%20Sett%20Sample%20Page%203.png" alt="Sample Page 3"></div>
+            </div>
+            <div class="gallery-nav">
+              <button type="button" class="gallery-btn" id="settGalleryPrev" aria-label="Previous">←</button>
+              <div class="gallery-dots" id="settGalleryDots"></div>
+              <span class="gallery-counter"><span id="settGalleryCurrent">1</span> / 4</span>
+              <button type="button" class="gallery-btn" id="settGalleryNext" aria-label="Next">→</button>
+            </div>
+          </div>
+
+          <div class="book-info">
+            <div class="age">
+              <span class="en">✦  Reading age 5 – 12</span>
+              <span class="zh">✦  适龄读者 5 – 12 岁</span>
+            </div>
+            <h2>
+              <span class="en">Beyond the Sett</span>
+              <span class="zh">Beyond the Sett</span>
+            </h2>
+
+            <div style="margin-top: 20px;">
+              <div class="en">
+                <p class="desc">When courage calls, even the smallest creature can change the world.</p>
+                <p class="desc">Deep beneath the forest floor, a curious young badger named Briton dreams of seeing the world beyond his family's safe, shadowy sett. But when danger strikes and fear grips the burrow, Briton must summon all his bravery to lead his friends into the unknown — a dazzling, mysterious land filled with light, color, and surprising friends.</p>
+                <p class="desc">As they journey beyond the sett, the young badgers discover that true courage isn't the absence of fear — it's learning to face it together.</p>
+                <p class="desc">A heartwarming, fully illustrated adventure for children aged 5–12, <em>Beyond the Sett</em> inspires readers to be brave, explore new worlds, and believe in their own strength.</p>
+              </div>
+              <div class="zh">
+                <p class="desc">当勇气召唤，即使是最渺小的生命，也能改变世界。</p>
+                <p class="desc">在森林深处的地下，一只名叫小欢的小獾满怀好奇，梦想着走出家族那安全而幽暗的巢穴，去看看外面的世界。然而，当危险降临、恐惧笼罩整个巢穴时，小欢必须鼓起全部的勇气，带领伙伴们踏入未知——那片充满光芒、色彩与意外友情的神秘大地。</p>
+                <p class="desc">在走出巢穴的旅途中，小獾们发现：真正的勇气，不是没有恐惧，而是学会一起面对。</p>
+                <p class="desc">这是一个温暖人心、配有精美插图的冒险故事，适合 5–12 岁的孩子阅读，鼓励读者勇敢探索新世界，相信自己的力量。</p>
+              </div>
+            </div>
+            <div class="buy-now-label" style="margin-top: 28px; margin-bottom: 12px; font-family: var(--sans); font-weight: 600; font-size: 22px; letter-spacing: 0.05em; color: var(--ink);"><span class="en">Release Soon</span><span class="zh">即将发售</span></div>
+            <div class="buy-btns">
+              <a class="btn" href="https://www.amazon.com.au/Secret-Dreamland-Vanessa-Cai-ebook/dp/B0DSG725DX/ref=tmm_kin_swatch_0" target="_blank" rel="noopener">
+                <span class="en">Amazon</span><span class="zh">Amazon</span>
+                <span class="arrow">↗</span>
+              </a>
+              <a class="btn" href="#" rel="noopener">
+                <span class="en">Lulu</span><span class="zh">Lulu</span>
+                <span class="arrow">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="sub-head">
+          <h3>
+            <span class="en">Words from <em>Readers</em></span>
+            <span class="zh">读者<em>心声</em></span>
+          </h3>
+        </div>
+
+        <div class="review-carousel" id="rcSett">
+          <div class="rc-track">
+            <div class="rc-slide">
+              <div class="review feature">
+                <div class="stars">★★★★★</div>
+                <blockquote>
+                  <span class="en">"A wonderful story rich with life's wisdom from many perspectives — gently encouraging children to pursue their dreams and embrace their own freedom, all while staying true to the paths that guide them."</span>
+                  <span class="zh">"一个美好的故事，蕴含着多角度的人生哲理，鼓励孩子们在人生轨道中追求梦想与自由。"</span>
+                </blockquote>
+                <div class="attrib">
+                  <div class="av">J</div>
+                  <div>
+                    <div class="who"><span class="en">The Author's son, age 14</span><span class="zh">作者 14 岁的儿子</span></div>
+                    <div class="where"><span class="en">First reader · Melbourne, 2025</span><span class="zh">第一位读者 · 墨尔本，2025</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rc-nav">
+            <button type="button" class="rc-btn" data-dir="-1" aria-label="Previous">←</button>
+            <div class="rc-dots">
+              <span class="rc-dot is-active"></span>
+            </div>
+            <button type="button" class="rc-btn" data-dir="1" aria-label="Next">→</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- ========== CONTACT ========== -->
+<main class="page" data-page="contact">
+  <section class="contact">
+    <div class="wrap">
+      <h2>
+        <span class="en">Send a Message</span>
+        <span class="zh">联系</span>
+      </h2>
+      <p class="lead">
+        <span class="en">For media, school visits, book club invitations, or just to say hello — I'd love to hear from you.</span>
+        <span class="zh">媒体咨询、校园活动、读书会邀请，或者只是想打个招呼——都欢迎来信。</span>
+      </p>
+
+      <form class="contact-form" id="contactForm">
+        <div class="field">
+          <label><span class="en">Your name</span><span class="zh">姓名</span></label>
+          <input type="text" name="name" required>
+        </div>
+        <div class="field">
+          <label><span class="en">Email</span><span class="zh">邮箱</span></label>
+          <input type="email" name="email" required>
+        </div>
+        <div class="field full">
+          <label><span class="en">Reason for writing</span><span class="zh">来信主题</span></label>
+          <select class="en">
+            <option>A general hello</option>
+            <option>Media inquiry</option>
+            <option>School / library visit</option>
+            <option>Book club invitation</option>
+          </select>
+          <select class="zh">
+            <option>一般问候</option>
+            <option>媒体咨询</option>
+            <option>学校 / 图书馆访问</option>
+            <option>读书会邀请</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label><span class="en">Message</span><span class="zh">留言</span></label>
+          <textarea id="contactMessage" name="message" placeholder="Tell me a little about yourself, or your dream…" data-placeholder-en="Tell me a little about yourself, or your dream…" data-placeholder-zh="请留下您的留言……" required></textarea>
+        </div>
+        <div class="submit-row">
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/vanessa-cai-60118b21a" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.27V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/vanessacaibooks/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            </a>
+            <a href="https://youtube.com/@vanessacaibooks?si=GBMWrwEDAQ1Qm8fL" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+          </div>
+          <button class="btn" type="submit"><span class="en">Send message</span><span class="zh">发送</span><span class="arrow">→</span></button>
+        </div>
+      </form>
+
+      <div class="footer">
+        <span>Copyright © 2024 Vanessa Cai | All Rights Reserved</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">
+  <span class="en">Thanks — your message is on its way ✦</span>
+  <span class="zh">已收到 — 谢谢你的来信 ✦</span>
+</div>
+
+<script>
+  // ----- Language toggle -----
+  const root = document.documentElement;
+  const savedLang = localStorage.getItem('lang') || 'en';
+  setLang(savedLang);
+  document.querySelectorAll('[data-lang-btn]').forEach(b => {
+    b.addEventListener('click', () => setLang(b.dataset.langBtn));
+  });
+  function setLang(l) {
+    root.dataset.lang = l;
+    root.lang = l === 'zh' ? 'zh' : 'en';
+    document.querySelectorAll('[data-lang-btn]').forEach(b => {
+      b.classList.toggle('is-on', b.dataset.langBtn === l);
+    });
+    localStorage.setItem('lang', l);
+    document.querySelectorAll('#bookGalleryDream .gallery-slide img').forEach(img => {
+      const newSrc = l === 'zh' ? img.dataset.srcZh : img.dataset.srcEn;
+      if (newSrc) img.src = newSrc;
+    });
+    const ta = document.getElementById('contactMessage');
+    if (ta) ta.placeholder = l === 'zh' ? ta.dataset.placeholderZh : ta.dataset.placeholderEn;
+    if (root.dataset.tab === 'home') restartHomeAnimation();
+  }
+
+  // ----- Tab system -----
+  function goTab(name) {
+    document.querySelectorAll('[data-page]').forEach(p => {
+      p.classList.toggle('is-on', p.dataset.page === name);
+    });
+    document.querySelectorAll('.nav-tab').forEach(b => {
+      b.classList.toggle('is-on', b.dataset.tab === name);
+    });
+    root.dataset.tab = name;
+    if (location.hash !== '#' + name) {
+      history.pushState(null, '', '#' + name);
+    }
+    if (name === 'home') restartHomeAnimation();
+    if (name === 'books') goBook('shelf');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  document.querySelectorAll('[data-tab]').forEach(b => {
+    b.addEventListener('click', () => goTab(b.dataset.tab));
+  });
+  document.querySelectorAll('[data-tab-go]').forEach(b => {
+    b.addEventListener('click', () => goTab(b.dataset.tabGo));
+  });
+
+  // hash routing
+  const initialTab = (location.hash || '#home').slice(1);
+  if (['home','about','books','contact'].includes(initialTab)) goTab(initialTab);
+  else goTab('home');
+  window.addEventListener('hashchange', () => {
+    const t = location.hash.slice(1);
+    if (['home','about','books','contact'].includes(t)) goTab(t);
+  });
+
+  // ----- Books shelf <-> detail navigation -----
+  function goBook(k) {
+    document.querySelectorAll('[data-book-panel]').forEach(p => {
+      p.classList.toggle('is-on', p.dataset.bookPanel === k);
+    });
+    if (document.querySelector('[data-page="books"]').classList.contains('is-on')) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+  document.addEventListener('click', function(e) {
+    const card = e.target.closest('[data-book-go]');
+    if (card) goBook(card.dataset.bookGo);
+  });
+
+  // ----- Hero starfield -----
+  const starfield = document.getElementById('starfield');
+  if (starfield) {
+    const safe = { x1: 14, y1: 22, x2: 86, y2: 78 };
+    const inSafe = (x, y) => x > safe.x1 && x < safe.x2 && y > safe.y1 && y < safe.y2;
+    let placed = 0, tries = 0;
+    while (placed < 38 && tries < 380) {
+      tries++;
+      const x = Math.random() * 100;
+      const y = Math.random() * 100;
+      if (inSafe(x, y)) continue;
+      if (x > 78 && y < 28) continue;
+      const s = document.createElement('i');
+      s.style.left = x + '%';
+      s.style.top = y + '%';
+      if (Math.random() < 0.22) {
+        s.classList.add('ray', 'lg');
+      } else {
+        s.classList.add('ray');
+      }
+      s.style.animationDelay = (Math.random() * 6) + 's';
+      s.style.animationDuration = (2.2 + Math.random() * 4.8) + 's';
+      starfield.appendChild(s);
+      placed++;
+    }
+    const floatColors = [
+      'var(--apricot)', 'var(--rose)', 'var(--gold)', 'var(--warm)',
+      'var(--sage)', '#e9b8c5', '#b48eea', '#7dd4a8', '#f4a0a0', '#f5c27a'
+    ];
+    const floatSizes = [4, 5, 6, 7, 8, 10];
+    for (let i = 0; i < 22; i++) {
+      const f = document.createElement('span');
+      f.className = 'floaty';
+      f.style.left = Math.random() * 96 + '%';
+      f.style.top = (12 + Math.random() * 78) + '%';
+      const sz = floatSizes[Math.floor(Math.random() * floatSizes.length)];
+      f.style.width = sz + 'px';
+      f.style.height = sz + 'px';
+      f.style.animationDelay = (Math.random() * 12) + 's';
+      f.style.animationDuration = (12 + Math.random() * 14) + 's';
+      f.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+      f.style.background = floatColors[i % floatColors.length];
+      starfield.appendChild(f);
+    }
+  }
+
+  // ----- Restart home animation on (re)entry -----
+  function restartHomeAnimation() {
+    const words = document.querySelectorAll('[data-page="home"] .word, [data-page="home"] .home-cta, [data-page="home"] .home-meta, [data-page="home"] .moon-deco');
+    words.forEach(el => {
+      el.style.animation = 'none';
+      void el.offsetHeight;
+      el.style.animation = '';
+    });
+  }
+
+  // ----- Contact form submission (Formspree) -----
+  // Sign up at formspree.io, create a form, then replace YOUR_FORM_ID below
+  const FORMSPREE_ID = 'xbdborzz';
+
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const lang = document.documentElement.dataset.lang;
+    const select = this.querySelector('select.' + lang) || this.querySelector('select.en');
+    const data = {
+      name: this.querySelector('input[name="name"]').value,
+      email: this.querySelector('input[name="email"]').value,
+      subject: select.value,
+      message: document.getElementById('contactMessage').value
+    };
+    try {
+      const res = await fetch('https://formspree.io/f/' + FORMSPREE_ID, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        const t = document.getElementById('toast');
+        t.classList.add('show');
+        this.reset();
+        setTimeout(() => t.classList.remove('show'), 2500);
+      } else {
+        alert('Something went wrong. Please try again.');
+      }
+    } catch {
+      alert('Something went wrong. Please try again.');
+    }
+  });
+
+  // ----- Book gallery (Dreamland English) -----
+  (function() {
+    const slides = document.querySelectorAll('#bookGalleryDream .gallery-slide');
+    const dotsContainer = document.getElementById('galleryDots');
+    const counterEl = document.getElementById('galleryCurrent');
+    const total = slides.length;
+    let current = 0;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'gallery-dot' + (i === 0 ? ' is-on' : '');
+      dot.addEventListener('click', () => goSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    function goSlide(n) {
+      slides[current].classList.remove('is-on');
+      dotsContainer.children[current].classList.remove('is-on');
+      current = (n + total) % total;
+      slides[current].classList.add('is-on');
+      dotsContainer.children[current].classList.add('is-on');
+      counterEl.textContent = current + 1;
+      updateNavWidth();
+    }
+
+    document.getElementById('galleryPrev').addEventListener('click', (e) => { e.stopPropagation(); goSlide(current - 1); });
+    document.getElementById('galleryNext').addEventListener('click', (e) => { e.stopPropagation(); goSlide(current + 1); });
+
+    const nav = document.querySelector('#bookGalleryDream .gallery-nav');
+    const track = document.querySelector('#bookGalleryDream .gallery-track');
+
+    function updateNavWidth() {
+      document.getElementById('bookGalleryDream').style.width = '';
+      const tw = track.clientWidth;
+      if (!tw) return;
+      nav.style.width = tw + 'px';
+    }
+
+    slides.forEach(s => s.querySelector('img').addEventListener('load', updateNavWidth));
+    window.addEventListener('resize', updateNavWidth);
+
+    // Re-calculate when the dream panel becomes visible
+    new MutationObserver(() => {
+      const panel = document.querySelector('[data-book-panel="dream"]');
+      if (panel && panel.classList.contains('is-on')) requestAnimationFrame(updateNavWidth);
+    }).observe(document.querySelector('[data-book-panel="dream"]'), { attributes: true, attributeFilter: ['class'] });
+  })();
+
+  // ----- Book gallery (Beyond the Sett) -----
+  (function() {
+    const slides = document.querySelectorAll('#bookGallerySett .gallery-slide');
+    const dotsContainer = document.getElementById('settGalleryDots');
+    const counterEl = document.getElementById('settGalleryCurrent');
+    const total = slides.length;
+    let current = 0;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      dot.className = 'gallery-dot' + (i === 0 ? ' is-on' : '');
+      dot.addEventListener('click', () => goSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+
+    function goSlide(n) {
+      slides[current].classList.remove('is-on');
+      dotsContainer.children[current].classList.remove('is-on');
+      current = (n + total) % total;
+      slides[current].classList.add('is-on');
+      dotsContainer.children[current].classList.add('is-on');
+      counterEl.textContent = current + 1;
+      updateNavWidth();
+    }
+
+    document.getElementById('settGalleryPrev').addEventListener('click', (e) => { e.stopPropagation(); goSlide(current - 1); });
+    document.getElementById('settGalleryNext').addEventListener('click', (e) => { e.stopPropagation(); goSlide(current + 1); });
+
+    const nav = document.querySelector('#bookGallerySett .gallery-nav');
+    const track = document.querySelector('#bookGallerySett .gallery-track');
+
+    function updateNavWidth() {
+      document.getElementById('bookGallerySett').style.width = '';
+      const tw = track.clientWidth;
+      if (!tw) return;
+      nav.style.width = tw + 'px';
+    }
+
+    slides.forEach(s => s.querySelector('img').addEventListener('load', updateNavWidth));
+    window.addEventListener('resize', updateNavWidth);
+
+    new MutationObserver(() => {
+      const panel = document.querySelector('[data-book-panel="sett"]');
+      if (panel && panel.classList.contains('is-on')) requestAnimationFrame(updateNavWidth);
+    }).observe(document.querySelector('[data-book-panel="sett"]'), { attributes: true, attributeFilter: ['class'] });
+  })();
+
+  // ----- Review carousel -----
+  function initReviewCarousel(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const track = el.querySelector('.rc-track');
+    const slides = el.querySelectorAll('.rc-slide');
+    const dots = el.querySelectorAll('.rc-dot');
+    let cur = 0;
+
+    function go(n) {
+      dots[cur].classList.remove('is-active');
+      cur = (n + slides.length) % slides.length;
+      dots[cur].classList.add('is-active');
+      track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+    }
+
+    const [prevBtn, nextBtn] = el.querySelectorAll('.rc-btn');
+    prevBtn.addEventListener('click', (e) => { e.stopPropagation(); go(cur - 1); });
+    nextBtn.addEventListener('click', (e) => { e.stopPropagation(); go(cur + 1); });
+    dots.forEach((d, i) => d.addEventListener('click', (e) => { e.stopPropagation(); go(i); }));
+  }
+
+  initReviewCarousel('rcDream');
+  initReviewCarousel('rcSett');
+</script>
+
+</body></html>
